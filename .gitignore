@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.mypy_cache/
+*.log
+docker-compose.override.yml
+.env
+.env.*
+!*.example
+data/
+**/*.nc
+**/*.epw
+**/*.csv
+**/tmp/
+.cache/

@@ -1,0 +1,27 @@
+services:
+  weather-adapter:
+    build: .
+    container_name: weather-adapter
+    env_file:
+      - .env.docker
+    environment:
+      REGISTRY_ENDPOINT: "http://mmvib-registry:9200"
+    ports:
+      - "9204:8000"
+    networks: [mmvib-net]
+    restart: unless-stopped
+    command: >
+      gunicorn --bind 0.0.0.0:8000
+               --workers 1
+               --worker-class gthread
+               --threads 1
+               --timeout 5400
+               --graceful-timeout 5400
+               --keep-alive 120
+               --log-level info
+               weather_adapter:app
+
+networks:
+  mmvib-net:
+    external: true
+
