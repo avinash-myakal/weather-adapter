@@ -7,7 +7,7 @@ services:
     environment:
       REGISTRY_ENDPOINT: "http://mmvib-registry:9200"
     ports:
-      - "9204:8000"
+      - "8000:8000"
     networks: [mmvib-net]
     restart: unless-stopped
     command: >
@@ -24,4 +24,3 @@ services:
 networks:
   mmvib-net:
     external: true
-
